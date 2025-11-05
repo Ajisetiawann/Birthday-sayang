@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title> Happy BirthDay ayangkuuu </title>
+    <meta name="description" content="I Love You Krissanindita" />
+
+    <!-- jQuery & jQuery UI -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.9.2/jquery-ui.min.js"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/font-awesome.css" />
+
+    <!-- JS Plugin (lokal) -->
+    <script src="./js/three.min.js"></script>
+    <script src="./js/iscroll.min.js"></script>
+    <script src="./js/flipbook.min.js"></script>
+    <script src="./js/flipbook.webgl.min.js"></script>
+    <script src="./js/flipbook.swipe.min.js"></script>
+
+    <style>
+        body {
+            background: #f7f7f7;
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        #container {
+            width: 90%;
+            max-width: 600px;
+            height: 80vh;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            background: white;
+            overflow: hidden;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="container">
+        <p style="text-align:center; padding:40px;">Loading Flipbook...</p>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            $("#container").flipBook({
+                pages: [
+                    { src: "images/book2/page1.jpg", thumb: "images/book2/thumb1.jpg", title: "Cover" },
+                    { src: "images/book2/page2.jpg", thumb: "images/book2/thumb2.jpg", title: "Page Two" },
+                    { src: "images/book2/page3.jpg", thumb: "images/book2/thumb3.jpg", title: "Page Three" },
+                    { src: "images/book2/page4.jpg", thumb: "images/book2/thumb4.jpg", title: "Page Four" },
+                    { src: "images/book2/page5.jpg", thumb: "images/book2/thumb5.jpg", title: "Page Five" },
+                    { src: "images/book2/page6.jpg", thumb: "images/book2/thumb6.jpg", title: "Page Six" },
+                    { src: "images/book2/page7.jpg", thumb: "images/book2/thumb7.jpg", title: "Page Seven" },
+                    {
+                        src: "images/book2/page7.jpg",
+                        thumb: "images/book2/thumb7.jpg",
+                        title: "Last Page — I Love You Unlimited Krissanindita ❤️",
+                    },
+                ],
+                lightBox: true,
+                deeplinking: { enabled: false },
+                backgroundColor: "#fff",
+            });
+        });
+    </script>
+
+    <!-- ===== Audio Player (Auto-play with fallback to user play) ===== -->
+    <!-- Letakkan file audio di: ./audio/birthday.mp3 -->
+    <audio id="bg-audio" src="./mp3/penjagahati.mp3" loop preload="auto"></audio>
+
+    <!-- Floating play/pause button (hidden jika autoplay sukses) -->
+    <button id="audio-toggle" aria-label="Play music" style="display:none;">
+        🎵 Play
+    </button>
+
+    <style>
+        /* Simple styling for play button */
+        #audio-toggle {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            z-index: 9999;
+            border: none;
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 999px;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+            transition: transform .12s ease;
+        }
+
+        #audio-toggle:active {
+            transform: scale(.98);
+        }
+    </style>
+
+    <script>
+        (function () {
+            const audio = document.getElementById('bg-audio');
+            const btn = document.getElementById('audio-toggle');
+
+            // Set initial volume (0.0 - 1.0)
+            audio.volume = 0.5;
+
+            // Try to autoplay on load
+            function tryAutoplay() {
+                const playPromise = audio.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(() => {
+                        // Autoplay succeeded -> hide button
+                        btn.style.display = 'none';
+                        btn.textContent = '🎵 Playing';
+                    }).catch((err) => {
+                        // Autoplay blocked -> show button so user can start
+                        console.warn('Autoplay blocked:', err);
+                        showButton(false);
+                    });
+                } else {
+                    // Browser didn't return a promise (older), show button just in case
+                    showButton(false);
+                }
+            }
+
+            // show button; if isPlaying true sets label accordingly
+            function showButton(isPlaying) {
+                btn.style.display = 'block';
+                btn.textContent = isPlaying ? '⏸ Pause' : '🎵 Play';
+            }
+
+            // Toggle play/pause when user clicks button
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+                if (audio.paused) {
+                    audio.play().then(() => {
+                        showButton(true);
+                    }).catch((err) => {
+                        console.error('Play failed:', err);
+                    });
+                } else {
+                    audio.pause();
+                    showButton(false);
+                }
+            });
+
+            // If user interacts anywhere on page, try autoplay again (some browsers allow after gesture)
+            function oneTimeUserGesture() {
+                tryAutoplay();
+                // remove listeners after first interaction attempt
+                window.removeEventListener('click', oneTimeUserGesture);
+                window.removeEventListener('touchstart', oneTimeUserGesture);
+                window.removeEventListener('keydown', oneTimeUserGesture);
+            }
+
+            window.addEventListener('load', tryAutoplay);
+            window.addEventListener('click', oneTimeUserGesture);
+            window.addEventListener('touchstart', oneTimeUserGesture);
+            window.addEventListener('keydown', oneTimeUserGesture);
+
+            // If audio ends (shouldn't if loop=true) or pauses, update button label
+            audio.addEventListener('pause', () => showButton(false));
+            audio.addEventListener('play', () => showButton(true));
+        })();
+    </script>
+    <!-- ===== end audio player ===== -->
+
+
+
+</body>
+
+</html>
